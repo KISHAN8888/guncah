@@ -1,4 +1,5 @@
 import {Plus_Jakarta_Sans} from 'next/font/google'
+import Script from 'next/script'
 import type {Metadata} from 'next'
 import {Footer} from '@/components/Footer'
 import {Header} from '@/components/Header'
@@ -8,6 +9,7 @@ import {allowIndexing} from '@/lib/site'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({subsets: ['latin'], variable: '--font-jakarta', display: 'swap'})
+const gaId = process.env.NEXT_PUBLIC_GA_ID
 
 export const metadata: Metadata = {
   title: {default: 'Gastro Uro Neuro Clinic and Hospital, Deoria', template: '%s | Gastro Uro Neuro Clinic, Deoria'},
@@ -29,6 +31,14 @@ export default async function RootLayout({children}: {children: React.ReactNode}
         </main>
         <Footer settings={settings} />
         <StickyBar settings={settings} />
+        {gaId && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )

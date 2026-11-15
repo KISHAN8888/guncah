@@ -10,7 +10,8 @@ const siteSettingsQuery = `*[_id == "siteSettings"][0]{
 }`
 
 const homePageQuery = `*[_id == "homePage"][0]{
-  heroHeading, heroSubheading, ${img('heroImage')}, keyFacilities
+  heroHeading, heroSubheading, ${img('heroImage')}, keyFacilities,
+  seo{metaTitle, metaDescription, ${img('shareImage')}}
 }`
 
 const aboutPageQuery = `*[_id == "aboutPage"][0]{

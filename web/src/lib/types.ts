@@ -26,6 +26,7 @@ export type HomePage = {
   heroSubheading: string
   heroImage: SanityImage
   keyFacilities?: string[]
+  seo?: {metaTitle?: string; metaDescription?: string; shareImage?: SanityImage}
 }
 
 export type AboutPage = {

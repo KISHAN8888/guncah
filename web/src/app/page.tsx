@@ -1,4 +1,7 @@
 import {CallButton, EmergencyButton, WhatsAppButton} from '@/components/Buttons'
+import type {Metadata} from 'next'
+import {imageUrl} from '@/lib/sanity'
+import {siteUrl} from '@/lib/site'
 import {AppointmentForm} from '@/components/AppointmentForm'
 import {DoctorCard} from '@/components/DoctorCard'
 import {GalleryGrid} from '@/components/GalleryGrid'
@@ -14,6 +17,16 @@ const deptIcon: Record<string, typeof PulseIcon> = {
   neurology: BoltIcon,
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await getHomePage()
+  const img = home.seo?.shareImage ?? home.heroImage
+  return {
+    ...(home.seo?.metaTitle && {title: {absolute: home.seo.metaTitle}}),
+    ...(home.seo?.metaDescription && {description: home.seo.metaDescription}),
+    openGraph: {images: [{url: imageUrl(img.url, 1200), width: 1200, height: 630}]},
+  }
+}
+
 export default async function Home() {
   const [home, about, settings, departments, doctors, gallery] = await Promise.all([
     getHomePage(),
@@ -24,6 +37,26 @@ export default async function Home() {
     getGallery(),
   ])
 
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Hospital',
+      name: settings.hospitalName,
+      telephone: `+91${settings.phone}`,
+      ...(siteUrl && {url: siteUrl}),
+      address: {'@type': 'PostalAddress', streetAddress: settings.address, addressLocality: 'Deoria', addressCountry: 'IN'},
+      medicalSpecialty: departments.map((d) => d.name),
+      openingHours: 'Mo-Su 08:00-22:00',
+    },
+    ...doctors.map((d) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Physician',
+      name: d.name,
+      description: `${d.qualifications}. ${d.specialityLine}`,
+      ...(d.department && {medicalSpecialty: d.department.name}),
+    })),
+  ]
+
   const stats = [
     {icon: PulseIcon, big: '24 hours', small: 'Emergency service'},
     {icon: ShieldIcon, big: '3 specialities', small: 'Gastro, Uro and Neuro'},
@@ -33,6 +66,10 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}}
+      />
       <section id="top" className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/30 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-navy-soft blur-3xl" aria-hidden />
