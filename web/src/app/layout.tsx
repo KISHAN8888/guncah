@@ -4,6 +4,7 @@ import {Footer} from '@/components/Footer'
 import {Header} from '@/components/Header'
 import {StickyBar} from '@/components/StickyBar'
 import {getSiteSettings} from '@/lib/queries'
+import {allowIndexing} from '@/lib/site'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({subsets: ['latin'], variable: '--font-jakarta', display: 'swap'})
@@ -11,6 +12,7 @@ const jakarta = Plus_Jakarta_Sans({subsets: ['latin'], variable: '--font-jakarta
 export const metadata: Metadata = {
   title: {default: 'Gastro Uro Neuro Clinic and Hospital, Deoria', template: '%s | Gastro Uro Neuro Clinic, Deoria'},
   description: 'Gastroenterology, urology and neurology care with 24-hour emergency service in Deoria.',
+  robots: allowIndexing ? {index: true, follow: true} : {index: false, follow: false},
 }
 
 export default async function RootLayout({children}: {children: React.ReactNode}) {
