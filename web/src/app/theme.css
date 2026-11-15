@@ -1,0 +1,13 @@
+/* Placeholder brand colours. Swap these values to re-theme the whole site. */
+@theme {
+  --color-primary: #d62d2d;
+  --color-primary-dark: #a81f24;
+  --color-navy: #12203a;
+  --color-navy-soft: #1d3157;
+  --color-tint: #fdf3f2;
+  --color-ink: #16202e;
+  --color-muted: #5b6575;
+  --color-line: #e6e8ec;
+  --color-whatsapp: #128c4a;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}

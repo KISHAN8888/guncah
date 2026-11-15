@@ -1,0 +1,33 @@
+import {Plus_Jakarta_Sans} from 'next/font/google'
+import type {Metadata} from 'next'
+import {Footer} from '@/components/Footer'
+import {Header} from '@/components/Header'
+import {StickyBar} from '@/components/StickyBar'
+import {getSiteSettings} from '@/lib/queries'
+import './globals.css'
+
+const jakarta = Plus_Jakarta_Sans({subsets: ['latin'], variable: '--font-jakarta', display: 'swap'})
+
+export const metadata: Metadata = {
+  title: {default: 'Gastro Uro Neuro Clinic and Hospital, Deoria', template: '%s | Gastro Uro Neuro Clinic, Deoria'},
+  description: 'Gastroenterology, urology and neurology care with 24-hour emergency service in Deoria.',
+}
+
+export default async function RootLayout({children}: {children: React.ReactNode}) {
+  const settings = await getSiteSettings()
+  return (
+    <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
+      <body className="font-sans leading-relaxed text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
+          Skip to content
+        </a>
+        <Header settings={settings} />
+        <main id="main" className="pb-20 md:pb-0">
+          {children}
+        </main>
+        <Footer settings={settings} />
+        <StickyBar settings={settings} />
+      </body>
+    </html>
+  )
+}
