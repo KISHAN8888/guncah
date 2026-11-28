@@ -1,0 +1,73 @@
+---
+import {Image} from 'astro:assets'
+import logo from '../assets/brand/logo.png'
+import {company, nav} from '../data/company'
+
+const path = Astro.url.pathname
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href))
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label={`${company.shortName}, home`}>
+      <Image src={logo} alt="" width={96} loading="eager" />
+      <span class="brand-text">
+        VMJ
+        <small>Pharmaceuticals</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Main" data-open="false">
+      <ul class="nav-list">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions header-cta">
+      <a class="btn" href={`tel:${company.phoneTel}`}>Call {company.phoneDisplay}</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.documentElement.classList.add('js')
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('.menu-toggle')
+    var nav = document.getElementById('site-nav')
+    if (!btn || !nav) return
+    nav.setAttribute('data-open', 'false')
+    function set(open) {
+      btn.setAttribute('aria-expanded', String(open))
+      nav.setAttribute('data-open', String(open))
+    }
+    btn.addEventListener('click', function () {
+      set(btn.getAttribute('aria-expanded') !== 'true')
+    })
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false)
+        btn.focus()
+      }
+    })
+  })
+</script>

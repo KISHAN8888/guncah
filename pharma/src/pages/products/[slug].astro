@@ -1,0 +1,82 @@
+---
+import {Image} from 'astro:assets'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import ProductCard from '../../components/ProductCard.astro'
+import {company} from '../../data/company'
+import {formLabel, products, type Product} from '../../data/products'
+
+export function getStaticPaths() {
+  return products.map((product) => ({params: {slug: product.slug}, props: {product}}))
+}
+
+const {product} = Astro.props as {product: Product}
+const related = products.filter((p) => p.form === product.form && p.slug !== product.slug).slice(0, 3)
+---
+
+<SiteLayout
+  title={product.name}
+  description={`${product.name}: ${product.composition}. ${formLabel(product.form)} marketed by ${company.name}.`}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/products/">Products</a> / {product.name}</p>
+      <span class="eyebrow">{formLabel(product.form)}</span>
+      <h1>{product.name}</h1>
+      <p class="lead">{product.composition}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 2rem">
+    <div class="wrap detail">
+      {
+        product.image ? (
+          <div class="product-art">
+            <Image src={product.image} alt={product.imageAlt ?? ''} width={900} loading="eager" />
+          </div>
+        ) : (
+          <div class="product-art product-art--text" aria-hidden="true">
+            <span style="font-size: clamp(2rem, 5vw, 3rem)">{product.name}</span>
+          </div>
+        )
+      }
+      <div>
+        <h2 style="font-size: 1.75rem">Product information</h2>
+        <dl class="spec">
+          <div><dt>Brand</dt><dd>{product.name}</dd></div>
+          <div><dt>Composition</dt><dd>{product.composition}</dd></div>
+          <div><dt>Dosage form</dt><dd>{formLabel(product.form)}</dd></div>
+          {product.detail && <div><dt>Pack</dt><dd>{product.detail}</dd></div>}
+          <div><dt>Marketed by</dt><dd>{company.name}</dd></div>
+        </dl>
+        <p class="notice">
+          This information is not medical advice. Use medicines only as directed by a qualified healthcare professional
+          and keep out of the reach of children.
+        </p>
+        <p style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem">
+          <a class="btn" href={`tel:${company.phoneTel}`}>Call {company.phoneDisplay}</a>
+          <a class="btn btn--ghost" href="/products/">All products</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section section--white">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Same dosage form</span>
+              <h2>Other products</h2>
+            </div>
+          </div>
+          <ul class="product-grid">
+            {related.map((p) => (
+              <li><ProductCard product={p} /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</SiteLayout>

@@ -1,0 +1,108 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Ribbon from '../../components/Ribbon.astro'
+import ProductCard from '../../components/ProductCard.astro'
+import {formLabel, formsInUse, products} from '../../data/products'
+---
+
+<SiteLayout
+  title="Products"
+  description="Browse the VMJ Pharmaceuticals product catalogue by name, composition and dosage form."
+>
+  <section class="page-head">
+    <Ribbon />
+    <div class="wrap">
+      <span class="eyebrow">Catalogue</span>
+      <h1>Our products</h1>
+      <p class="lead">
+        Search by brand name or composition, or filter by dosage form. Product information is not medical advice.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 2.5rem">
+    <div class="wrap">
+      <div class="controls" data-controls hidden>
+        <div class="search">
+          <label for="q">Search products</label>
+          <input id="q" type="search" placeholder="Brand or ingredient" autocomplete="off" />
+        </div>
+        <fieldset class="chips">
+          <legend>Dosage form</legend>
+          <button class="chip" type="button" data-form="All" aria-pressed="true">All</button>
+          {formsInUse.map((f) => <button class="chip" type="button" data-form={f} aria-pressed="false">{formLabel(f)}</button>)}
+        </fieldset>
+      </div>
+
+      <p class="result-count" id="count" role="status" aria-live="polite">Showing {products.length} products</p>
+
+      <ul class="product-grid" id="grid">
+        {
+          products.map((p) => (
+            <li
+              data-form={p.form}
+              data-text={`${p.name} ${p.composition} ${formLabel(p.form)}`.toLowerCase()}
+            >
+              <ProductCard product={p} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="empty" id="empty" hidden>
+        <h2>No matching products</h2>
+        <p>Try a different name or clear the filters.</p>
+        <button class="btn" type="button" id="reset">Reset filters</button>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script is:inline>
+  ;(function () {
+    var controls = document.querySelector('[data-controls]')
+    var q = document.getElementById('q')
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'))
+    var items = Array.prototype.slice.call(document.querySelectorAll('#grid li'))
+    var count = document.getElementById('count')
+    var empty = document.getElementById('empty')
+    var reset = document.getElementById('reset')
+    var form = 'All'
+    controls.hidden = false
+
+    function apply() {
+      var term = q.value.trim().toLowerCase()
+      var shown = 0
+      items.forEach(function (li) {
+        var ok = (form === 'All' || li.dataset.form === form) && li.dataset.text.indexOf(term) !== -1
+        li.hidden = !ok
+        if (ok) shown++
+      })
+      count.textContent = 'Showing ' + shown + (shown === 1 ? ' product' : ' products')
+      empty.hidden = shown !== 0
+    }
+
+    function setForm(value) {
+      form = value
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c.dataset.form === value))
+      })
+      apply()
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        setForm(c.dataset.form)
+      })
+    })
+    q.addEventListener('input', apply)
+    reset.addEventListener('click', function () {
+      q.value = ''
+      setForm('All')
+      q.focus()
+    })
+
+    var initial = new URLSearchParams(location.search).get('form')
+    if (initial && chips.some(function (c) { return c.dataset.form === initial })) setForm(initial)
+  })()
+</script>

@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Ribbon from '../components/Ribbon.astro'
+import {company} from '../data/company'
+---
+
+<SiteLayout
+  title="Contact"
+  description="Contact VMJ Pharmaceuticals Pvt. Ltd. by phone for product information and business enquiries."
+>
+  <section class="page-head">
+    <Ribbon />
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Business and product enquiries</h1>
+      <p class="lead">Speak directly with our team. We are happy to discuss our range with healthcare partners.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="contact-card">
+        <h2>Call us</h2>
+        <a class="phone-big" href={`tel:${company.phoneTel}`}>{company.phoneDisplay}</a>
+        <a class="btn" href={`tel:${company.phoneTel}`}>Call now</a>
+      </div>
+      <div class="contact-card">
+        <h2>Marketing address</h2>
+        <address>
+          <strong>{company.name}</strong><br />
+          {company.address.map((line) => <span>{line}<br /></span>)}
+        </address>
+        <p class="notice">Address as printed on our product packaging.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="notice">
+        This website provides product information for healthcare and business audiences. It cannot give medical advice
+        and is not an emergency service.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

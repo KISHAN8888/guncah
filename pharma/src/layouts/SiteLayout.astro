@@ -1,0 +1,41 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import {allowIndexing, company, siteUrl} from '../data/company'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const {title, description} = Astro.props
+const fullTitle = title === company.shortName ? `${company.name}` : `${title} | ${company.shortName}`
+const canonical = siteUrl ? `${siteUrl}${Astro.url.pathname}` : undefined
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#7a171d" />
+    <meta name="robots" content={allowIndexing ? 'index, follow' : 'noindex, nofollow'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

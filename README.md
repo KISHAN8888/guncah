@@ -2,6 +2,8 @@
 
 Static Next.js site (`web/`) with content in Sanity (`studio/`), hosted on Cloudflare.
 
+A second, separate site for VMJ Pharmaceuticals lives in `pharma/` (Astro, no CMS). See [pharma/README.md](pharma/README.md); it deploys as its own Cloudflare Pages project.
+
 ## Run locally
 
 ```

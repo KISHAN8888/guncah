@@ -1,0 +1,25 @@
+---
+import {Image} from 'astro:assets'
+import {formLabel, type Product} from '../data/products'
+
+const {product} = Astro.props as {product: Product}
+---
+
+<a class="product-card" href={`/products/${product.slug}/`}>
+  {
+    product.image ? (
+      <div class="product-art">
+        <Image src={product.image} alt={product.imageAlt ?? ''} width={560} loading="lazy" />
+      </div>
+    ) : (
+      <div class="product-art product-art--text" aria-hidden="true">
+        <span>{product.name}</span>
+      </div>
+    )
+  }
+  <div class="product-body">
+    <span class="tag">{formLabel(product.form)}</span>
+    <h3>{product.name}</h3>
+    <p>{product.composition}</p>
+  </div>
+</a>

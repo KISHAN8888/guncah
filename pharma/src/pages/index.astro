@@ -1,0 +1,119 @@
+---
+import {Image} from 'astro:assets'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Ribbon from '../components/Ribbon.astro'
+import ProductCard from '../components/ProductCard.astro'
+import logo from '../assets/brand/logo.png'
+import {company} from '../data/company'
+import {featuredProducts, formLabel, formsInUse, products} from '../data/products'
+import vaetoMr from '../assets/products/vaeto-mr.jpg'
+import vecrat from '../assets/products/vecrat.jpg'
+import vatripPg from '../assets/products/vatrip-pg.jpg'
+
+const countFor = (f: string) => products.filter((p) => p.form === f).length
+---
+
+<SiteLayout
+  title={company.shortName}
+  description="VMJ Pharmaceuticals Pvt. Ltd. markets a focused portfolio of tablets, capsules, an injection and nutrition products. Browse the catalogue or contact us for business enquiries."
+>
+  <section class="hero">
+    <Ribbon class="" flip />
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{company.name}</span>
+        <h1>A focused <em>pharmaceutical</em> portfolio.</h1>
+        <p class="lead">
+          We market tablets, capsules, an injection and nutrition products. Browse {products.length} product presentations
+          and reach our team directly for business enquiries.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/products/">Explore products</a>
+          <a class="btn btn--ghost" href="/contact/">Business enquiries</a>
+        </div>
+      </div>
+      <div class="hero-stack" aria-hidden="true">
+        <figure class="stack-card stack-a">
+          <Image src={vaetoMr} alt="" width={640} loading="eager" />
+        </figure>
+        <figure class="stack-card stack-b">
+          <Image src={vecrat} alt="" width={520} loading="eager" />
+        </figure>
+        <figure class="stack-card stack-c">
+          <Image src={vatripPg} alt="" width={460} loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="forms-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h2 id="forms-h">Browse by dosage form</h2>
+        </div>
+        <p class="lead">Find presentations quickly, from tablets and capsules to injection and nutrition powder.</p>
+      </div>
+      <div class="form-grid">
+        {
+          formsInUse.map((f) => (
+            <a class="form-tile" href={`/products/?form=${encodeURIComponent(f)}`}>
+              <div>
+                <strong>{formLabel(f)}{f === 'Tablet' || f === 'Capsule' ? 's' : ''}</strong>
+                <span>{countFor(f)} {countFor(f) === 1 ? 'product' : 'products'}</span>
+              </div>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">From the catalogue</span>
+          <h2 id="featured-h">Featured products</h2>
+        </div>
+        <a class="btn btn--ghost" href="/products/">View full catalogue</a>
+      </div>
+      <ul class="product-grid">
+        {featuredProducts.map((p) => <li><ProductCard product={p} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--blush" aria-labelledby="about-h">
+    <div class="wrap split">
+      <div class="logo-panel">
+        <Image src={logo} alt={`${company.shortName} logo`} width={320} />
+      </div>
+      <div>
+        <span class="eyebrow">About us</span>
+        <h2 id="about-h">Clear product identities, professional enquiries.</h2>
+        <p>
+          {company.name} markets its range under dedicated brand names, with composition and dosage form stated for every
+          product in the catalogue.
+        </p>
+        <p>
+          For product information or business discussions, speak directly with our team by phone.
+        </p>
+        <p style="margin-top: 1.75rem"><a class="btn" href="/about/">About the company</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <Ribbon class="" />
+    <div class="wrap">
+      <div>
+        <h2>Talk to our team</h2>
+        <p>Business and product enquiries are handled directly by phone.</p>
+      </div>
+      <a class="btn btn--light" href={`tel:${company.phoneTel}`}>Call {company.phoneDisplay}</a>
+    </div>
+  </section>
+</SiteLayout>

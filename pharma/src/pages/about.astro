@@ -1,0 +1,79 @@
+---
+import {Image} from 'astro:assets'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Ribbon from '../components/Ribbon.astro'
+import logo from '../assets/brand/logo.png'
+import {company} from '../data/company'
+---
+
+<SiteLayout
+  title="About"
+  description="About VMJ Pharmaceuticals Pvt. Ltd., a pharmaceutical marketer with a portfolio of tablets, capsules, an injection and nutrition products."
+>
+  <section class="page-head">
+    <Ribbon />
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>{company.name}</h1>
+      <p class="lead">A pharmaceutical company bringing a focused range of branded products to healthcare partners.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Who we are</h2>
+        <p>
+          {company.name} markets its products under dedicated brand names. Every product on our packaging identifies
+          VMJ as the marketer, with composition, dosage form and storage information stated for the user.
+        </p>
+        <p>
+          Our portfolio covers tablets, capsules, an injectable antibiotic combination and a protein powder, giving
+          healthcare partners a compact, easy-to-navigate range.
+        </p>
+        <p style="margin-top: 1.75rem">
+          <a class="btn" href="/products/">View products</a>
+        </p>
+      </div>
+      <div class="logo-panel">
+        <Image src={logo} alt={`${company.shortName} logo`} width={320} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="principles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How we present our range</span>
+          <h2 id="principles-h">Clarity first</h2>
+        </div>
+      </div>
+      <ul class="principles">
+        <li>
+          <h3>Transparent composition</h3>
+          <p>Each catalogue entry lists the active ingredients and dosage form so partners can find what they need.</p>
+        </li>
+        <li>
+          <h3>Dedicated brands</h3>
+          <p>Distinct product names and consistent packaging make our range easy to recognise.</p>
+        </li>
+        <li>
+          <h3>Direct conversations</h3>
+          <p>Product and business questions are handled directly by our team over the phone.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <Ribbon />
+    <div class="wrap">
+      <div>
+        <h2>Interested in working with us?</h2>
+        <p>Call to discuss our products and business enquiries.</p>
+      </div>
+      <a class="btn btn--light" href="/contact/">Contact us</a>
+    </div>
+  </section>
+</SiteLayout>

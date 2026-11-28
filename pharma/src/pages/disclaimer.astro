@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {company} from '../data/company'
+---
+
+<SiteLayout title="Disclaimer" description="Important information about how to use the product information on this website.">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Disclaimer</h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 1rem">
+    <div class="wrap prose">
+      <p>
+        The information on this website is provided by {company.name} for healthcare and business audiences. It
+        describes our products and is not a substitute for professional medical advice, diagnosis or treatment.
+      </p>
+      <h2>Using medicines</h2>
+      <p>
+        Medicines should be taken only as directed by a qualified healthcare professional, according to the product
+        label. Do not start, stop or change a medicine because of anything you read here. Keep all medicines out of the
+        reach of children.
+      </p>
+      <h2>Emergencies</h2>
+      <p>
+        This website and our phone line are not emergency services. In an emergency, contact your local emergency number
+        or the nearest hospital.
+      </p>
+      <h2>Accuracy</h2>
+      <p>
+        We take care to keep product details accurate, but product information, pack designs and availability may
+        change. Always refer to the label and leaflet supplied with the product.
+      </p>
+    </div>
+  </section>
+</SiteLayout>

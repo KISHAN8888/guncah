@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import {company} from '../data/company'
+---
+
+<SiteLayout title="Privacy" description="How this static website handles visitor information.">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Privacy</h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 1rem">
+    <div class="wrap prose">
+      <p>
+        This is an informational website of {company.name}. It has no accounts, forms or online ordering, and it does
+        not use advertising or analytics cookies.
+      </p>
+      <h2>What we collect</h2>
+      <p>
+        The website itself does not ask for or store personal information. Like most websites, our hosting provider may
+        keep standard technical logs such as IP address and requested pages for security and operation.
+      </p>
+      <h2>Contacting us</h2>
+      <p>
+        If you phone us, any information you share is used only to respond to your enquiry. Links on this site that open
+        your phone dialler are handled by your device.
+      </p>
+      <h2>Changes</h2>
+      <p>If we add features that collect information, we will update this page first.</p>
+    </div>
+  </section>
+</SiteLayout>

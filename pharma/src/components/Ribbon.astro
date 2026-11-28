@@ -1,0 +1,16 @@
+---
+const {class: className = '', flip = false} = Astro.props
+---
+
+<svg
+  class={`ribbon ${className}`}
+  viewBox="0 0 1200 240"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+  style={flip ? 'transform: scaleX(-1)' : undefined}
+>
+  <path d="M0 150 C 250 40, 520 230, 1200 60 L1200 240 L0 240 Z" fill="#d99428" opacity="0.9"></path>
+  <path d="M0 175 C 300 80, 560 235, 1200 110 L1200 240 L0 240 Z" fill="#b8321f" opacity="0.9"></path>
+  <path d="M0 205 C 320 130, 620 240, 1200 160 L1200 240 L0 240 Z" fill="#7a171d"></path>
+</svg>
