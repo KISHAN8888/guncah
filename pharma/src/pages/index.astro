@@ -4,17 +4,33 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 import Ribbon from '../components/Ribbon.astro'
 import ProductCard from '../components/ProductCard.astro'
 import logo from '../assets/brand/logo.png'
-import {company} from '../data/company'
+import {company, siteUrl} from '../data/company'
 import {featuredProducts, formLabel, formsInUse, products} from '../data/products'
 import vaetoMr from '../assets/products/vaeto-mr.jpg'
 import vecrat from '../assets/products/vecrat.jpg'
 import vatripPg from '../assets/products/vatrip-pg.jpg'
 
 const countFor = (f: string) => products.filter((p) => p.form === f).length
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: company.name,
+    telephone: company.phoneTel,
+    ...(siteUrl && {url: siteUrl, logo: `${siteUrl}/og.png`}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: company.name,
+    ...(siteUrl && {url: siteUrl}),
+  },
+]
 ---
 
 <SiteLayout
   title={company.shortName}
+  jsonLd={jsonLd}
   description="VMJ Pharmaceuticals Pvt. Ltd. markets a focused portfolio of tablets, capsules, an injection and nutrition products. Browse the catalogue or contact us for business enquiries."
 >
   <section class="hero">

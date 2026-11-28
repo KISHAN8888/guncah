@@ -7,11 +7,15 @@ import '../styles/global.css'
 interface Props {
   title: string
   description: string
+  noindex?: boolean
+  jsonLd?: Record<string, unknown>[]
 }
 
-const {title, description} = Astro.props
+const {title, description, noindex = false, jsonLd = []} = Astro.props
 const fullTitle = title === company.shortName ? `${company.name}` : `${title} | ${company.shortName}`
 const canonical = siteUrl ? `${siteUrl}${Astro.url.pathname}` : undefined
+const ogImage = siteUrl ? `${siteUrl}/og.png` : '/og.png'
+const index = allowIndexing && !noindex
 ---
 
 <!doctype html>
@@ -22,13 +26,24 @@ const canonical = siteUrl ? `${siteUrl}${Astro.url.pathname}` : undefined
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#7a171d" />
-    <meta name="robots" content={allowIndexing ? 'index, follow' : 'noindex, nofollow'} />
+    <meta name="robots" content={index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.name} logo`} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -25,3 +25,17 @@ for (const [file, dest, region] of jobs) {
   await sharp(path.join(src, file)).extract(region).toFile(target)
   console.log('wrote', dest)
 }
+
+// 1200x630 social share image
+const logo = await sharp(path.join(out, 'brand/logo.png')).resize({height: 280}).toBuffer()
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="1200" height="630" fill="#faf7f3"/>
+  <path d="M0 470 C 300 360, 620 560, 1200 400 L1200 630 L0 630 Z" fill="#d99428"/>
+  <path d="M0 510 C 320 420, 640 590, 1200 460 L1200 630 L0 630 Z" fill="#b8321f"/>
+  <path d="M0 560 C 340 490, 660 610, 1200 520 L1200 630 L0 630 Z" fill="#7a171d"/>
+  <rect x="90" y="90" width="260" height="320" rx="28" fill="#fff"/>
+  <text x="420" y="220" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#401317">VMJ Pharmaceuticals</text>
+  <text x="420" y="290" font-family="Georgia, serif" font-size="38" fill="#7a171d">A focused pharmaceutical portfolio</text>
+</svg>`
+await sharp(Buffer.from(svg)).composite([{input: logo, left: 120, top: 100}]).png().toFile(path.join(root, 'public', 'og.png'))
+console.log('wrote public/og.png')

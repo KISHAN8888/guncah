@@ -2,7 +2,7 @@
 import {Image} from 'astro:assets'
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import ProductCard from '../../components/ProductCard.astro'
-import {company} from '../../data/company'
+import {company, siteUrl} from '../../data/company'
 import {formLabel, products, type Product} from '../../data/products'
 
 export function getStaticPaths() {
@@ -11,10 +11,24 @@ export function getStaticPaths() {
 
 const {product} = Astro.props as {product: Product}
 const related = products.filter((p) => p.form === product.form && p.slug !== product.slug).slice(0, 3)
+const jsonLd = siteUrl
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {'@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/`},
+          {'@type': 'ListItem', position: 2, name: 'Products', item: `${siteUrl}/products/`},
+          {'@type': 'ListItem', position: 3, name: product.name, item: `${siteUrl}/products/${product.slug}/`},
+        ],
+      },
+    ]
+  : []
 ---
 
 <SiteLayout
   title={product.name}
+  jsonLd={jsonLd}
   description={`${product.name}: ${product.composition}. ${formLabel(product.form)} marketed by ${company.name}.`}
 >
   <section class="page-head">
