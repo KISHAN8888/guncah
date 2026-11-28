@@ -1,4 +1,5 @@
 import {CallButton, EmergencyButton, WhatsAppButton} from '@/components/Buttons'
+import Image from 'next/image'
 import type {Metadata} from 'next'
 import {imageUrl} from '@/lib/sanity'
 import {siteUrl} from '@/lib/site'
@@ -87,9 +88,11 @@ export default async function Home() {
             </div>
           </div>
           <div className="relative">
-            <Img
-              image={home.heroImage}
-              width={800}
+            <Image
+              src="/clinic-building.png"
+              width={768}
+              height={943}
+              alt="Gastro Uro Neuro Clinic and Hospital building"
               priority
               className="h-auto w-full rounded-3xl border-4 border-white/20 shadow-2xl"
             />
