@@ -14,5 +14,6 @@ export const nav = [
   {href: '/contact/', label: 'Contact'},
 ]
 
-export const siteUrl = (process.env.SITE_URL || '').replace(/\/$/, '')
-export const allowIndexing = process.env.ALLOW_INDEXING === 'true'
+// Defaults are the production values; set SITE_URL / ALLOW_INDEXING=false at build time to override (e.g. for staging).
+export const siteUrl = (process.env.SITE_URL || 'https://vmjpharmaceuticals.com').replace(/\/$/, '')
+export const allowIndexing = process.env.ALLOW_INDEXING !== 'false'

@@ -25,8 +25,8 @@ Do not publish claims, strengths or certifications that are not on the product l
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | Final site address, used for canonical links and sitemap |
-| `ALLOW_INDEXING` | `true` only at launch; otherwise pages are `noindex` and `robots.txt` blocks crawlers |
+| `SITE_URL` | Site address for canonical links and sitemap. Defaults to `https://vmjpharmaceuticals.com` |
+| `ALLOW_INDEXING` | Set to `false` to block crawlers (e.g. a staging build). Indexing is on by default |
 
 ## Deploy on Cloudflare Pages
 
