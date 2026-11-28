@@ -1,2 +1,3 @@
-export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true'
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
+// Production values are fixed here so builds do not depend on dashboard variables.
+export const allowIndexing = true
+export const siteUrl = 'https://gastrouroneuro.com'
